@@ -1,2 +1,4 @@
 # Welcome to the whatsit wiki!
-Check [[Notes]]
+
+## Check [[Notes]] for important information.
+
