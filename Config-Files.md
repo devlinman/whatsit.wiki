@@ -34,7 +34,7 @@ ZoomLevel=1.3
 ```
 # Customization
 
-+ If you customize tray icon or app icon, or app URL, you will find them at `~/.config/whatsit/custom.ini`.
++ If you customize tray icon or app icon, or app URL, you will find them in a separate file, at `~/.config/whatsit/custom.ini`.
 
 + If any of the keys are left empty, the app will use fallback values.
 
