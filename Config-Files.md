@@ -38,6 +38,8 @@ ZoomLevel=1.3
 
 + If any of the keys are left empty, the app will use fallback values.
 
++ Given below is an example `custom.ini`:
+
 ```
 [Custom]
 AppIcon=WhatsApp
