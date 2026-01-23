@@ -1,1 +1,1 @@
-_created by devlinman (C) 2025_
+_created by devlinman_
