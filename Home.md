@@ -9,5 +9,5 @@
 
 
 ## Build & Install
-+ Check [[Builds PKGBUILD]] for information on building using PKGBUILD and makepkg, on Arch.
-+ Check [[Builds git]] for information on building using `git clone` and CMake.
++ Check [[PKGBUILD - dev]] for information on building using PKGBUILD and makepkg, on Arch.
++ Check [[git builds]] for information on building using `git clone` and CMake.
