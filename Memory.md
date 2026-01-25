@@ -1,6 +1,7 @@
 # Why SOO Much Memory?
 
 - WhatsApp stores all the encryption keys, messages, and encryption algorithms in webpage  memory. This is more or less needed for the end-to-end encryption security guarantees.
+- Is it a design flaw? YES. Can we do something about it? NO.
 - I tried to decode the cached messages on disk, tried to separate the graphics renderer (view) from the message notifier, etc.
 - None of these approaches worked for me. Eventually I just accepted defeat.
 
