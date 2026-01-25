@@ -1,4 +1,4 @@
-# Message sending
+# Sending a Message
 - You can share links/messages from popular (supported) websites directly to whatsit. 
 - YouTube is one such website. You can share links from YouTube, choose `Share via Whatsapp` and it opens directly with whatsit.
 
