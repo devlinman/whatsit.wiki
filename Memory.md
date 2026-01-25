@@ -30,3 +30,8 @@
 - Implementing such a convoluted and complicated approximation will make the app more complicated than it needs to be. 
 It is a C++ app after all...
 
+# Where does it leave us in the end?
+- Like all things in life, it is about balance.
+- if you are frequently using the app, then keep the app in memory. Disable `Use Less Memory`.
+- Alternatively, remove old/unused chats. Each chat has its own encryption keys, etc. so decreasing the number of chats will reduce memory usage.
+- If you need the app to autostart, but you don't use the app often, use the toggle. Rest assured that the app will load WhatsApp Web when you need to send a message/check messages.
