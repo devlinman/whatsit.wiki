@@ -20,7 +20,7 @@
 - Enabling the Kill switch will start a timer process (starts at app launch) which checks for the app's RSS (Resident Set Size = memory pages currently in RAM.) and exits the app if it is greater than the threshold given by the user.
 - Note that RSS is only an approximation/guesstimation of the app's actual memory footprint.
 - It may be better to use PSS (Proportional Set Size) but for now, we are using RSS. 
-- Drawbacks of using RSS: doesn't properly count Shared libraries memory. So in effect, the kill switch may be activated prematurely, even when the actual memory consumption is lower than the threshold.
+- Drawbacks of using RSS: double-counts shared library pages in memory. So in effect, the kill switch may be activated prematurely, even when the actual memory consumption is lower than the threshold.
 - Note that neither RSS nor PSS will give the memory readout that you may see from a System Monitor App (like the one in KDE).
 
 
