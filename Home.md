@@ -14,3 +14,7 @@
 
 + Check [[git builds]] for information on building using `git clone` and CMake.
 + + This is useful for building for other distributions.
+
+
+## Other
++ For information related to Memory consumption, check [[Memory]].
