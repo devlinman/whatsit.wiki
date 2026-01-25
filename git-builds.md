@@ -8,6 +8,24 @@
 + CMake
 + C++17 compatible compiler
 
+## Additional Dependencies
+- The following packages are needed as the app uses these some of these shared libraries.
+- These are Arch package names, available from Arch repos and the AUR. The package names may differ for other distros.
+```
+  'qt6-base'
+  'qt6-webengine'
+  'extra-cmake-modules'
+  'kwidgetsaddons'
+  'kstatusnotifieritem'
+  'kiconthemes'
+```
+### Make deps
+```
+  'cmake' 
+  'git' 
+  'vulkan-headers'
+```
+
 ## Install using CMake
 ```
 git clone https://github.com/devlinman/whatsit
