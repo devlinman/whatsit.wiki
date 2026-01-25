@@ -12,8 +12,14 @@
 - You may start whatsit with a command-line argument (For dev purposes) - a valid whatsapp/send link.
 - `$ whatsit '<URL>'` will open the send dialog if the URL is valid.
 - The app checks whether the host is `web.whatsapp.com` and whether it is a send link.
-- Example valid URL: `https://web.whatsapp.com/send/?text=https%3A%2F%2Fyoutu.be&type=custom_url&app_absent=0`.
-- Typing `$ whatsit 'https://web.whatsapp.com/send/?text=https%3A%2F%2Fyoutu.be&type=custom_url&app_absent=0'` in your terminal will open a share dialog that lets you send a link to open YouTube.
+- Example valid URL: 
+
+`https://web.whatsapp.com/send/?text=https%3A%2F%2Fyoutu.be&type=custom_url&app_absent=0`.
+- Typing 
+
+```$ whatsit 'https://web.whatsapp.com/send/?text=https%3A%2F%2Fyoutu.be&type=custom_url&app_absent=0'```
+
+in your terminal will open a share dialog that lets you send a link to open YouTube.
 
 > [!NOTE]
 > As of `v4.0.0`, the only cli-args parsed by the app is the send-URLs.
