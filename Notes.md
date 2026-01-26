@@ -1,7 +1,7 @@
 
 > [!IMPORTANT]
-> **Some JavaScript is injected to make dark mode and notifications work.**
-> Deprecated since `v4.0.0`. Prefer More vanilla experience.
+> Some JavaScript is injected to make dark mode and notifications work.
+> **Deprecated since `v4.0.0`. Prefer More vanilla experience.**
 ---
 > [!IMPORTANT]
 > When `Memory Kill Switch` is activated and the threshold is chosen, the app checks for its own memory usage every `30` seconds.
