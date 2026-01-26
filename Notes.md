@@ -1,6 +1,7 @@
 
 > [!IMPORTANT]
 > Some JavaScript is injected to make dark mode and notifications work.
+
 > **Deprecated since `v4.0.0`. Prefer More vanilla experience.**
 ---
 > [!IMPORTANT]
