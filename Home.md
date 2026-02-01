@@ -19,4 +19,4 @@
 ## Other
 + For information related to Memory consumption, check [[Memory]].
 + Information about [[Tray Indicator]].
-+ Information about [[Logging]]
++ Information about [[Logging]].
