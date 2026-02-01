@@ -4,7 +4,7 @@
 
 + It is generated automatically on first run.
 
-##  Example config:
+##  Example config
 
 
 ```
