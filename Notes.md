@@ -24,9 +24,18 @@
 > [!NOTE]
 > No support for multiple accounts/profiles. Not planning for it either.
 ---
+> [!NOTE]
+> If you are doing some intensive work (playing games, compiling gcc...), be mindful of this app. 
+> Best to turn off background checking temporarily, or quit app for the duration of the work. 
+> If you have too many chats, the app will consume resources and may interfere with your work.
+---
 > [!WARNING]
 > If you opt for `use Less Memory`, the webpage is temporarily closed. but the app remains in tray. CPU consumption will increase each time the app is opened and the webpage is loaded.
 ---
 > [!TIP]
 > If no Size parameter is set in the config, the app defaults to `1200x800`.
 ---
+> [!TIP]
+> I find that when I need to open WhatsApp frequently, best turn off Use Less Memory. 
+> It's just one toggle away.
+> Turn it on later.
