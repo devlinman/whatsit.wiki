@@ -20,3 +20,12 @@
 + For information related to Memory consumption, check [[Memory]].
 + Information about [[Tray Indicator]].
 + Information about [[Logging]].
+
+
+### Licensing
+- Check your licensing with a command like this: 
+```shell
+$ pacman -Qi qt6-webengine | grep License -A1
+Licenses        : GPL-3.0-only  LGPL-3.0-only  LicenseRef-Qt-Commercial  Qt-GPL-exception-1.0
+Groups          : qt6
+```
