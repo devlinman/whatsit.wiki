@@ -22,4 +22,4 @@
 in your terminal will open a share dialog that lets you send a link to open YouTube.
 
 > [!NOTE]
-> The only cli-args parsed by the app is the send-URLs.
+> The only urls in cli-args parsed by the app is the send-URLs mentioned above.
