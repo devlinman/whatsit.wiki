@@ -1,7 +1,7 @@
 
 # Paths and Storage Locations
 
-## Files:
+## Files
 + debug file at `~/.cache/whatsit/whatsit.log`
 + icon at `/usr/share/icons/hicolor/256x256/apps/whatsit.png`
 + desktop file at `/usr/share/applications/whatsit.desktop`
@@ -10,7 +10,7 @@
 + main config file at `~/.config/whatsit/whatsit.ini`
 + customization config file at `~/.config/whatsit/custom.ini`
 
-## App Folders:
+## App Folders
 + cache at `~/.cache/whatsit/whatsit`
 + profile and cookies at `~/.local/share/whatsit/whatsit`
 
