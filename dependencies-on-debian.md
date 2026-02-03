@@ -31,3 +31,15 @@ sudo apt install \
   libkf6iconthemes-dev
 ```
 
+
+# Runtime dependencies?
+```
+sudo apt install \
+  libqt6core6 libqt6gui6 libqt6widgets6 libqt6network6 libqt6dbus6 \
+  libqt6opengl6 libqt6printsupport6 \
+  libqt6webenginecore6 libqt6webenginewidgets6 libqt6webenginequick6 \
+  libqt6webchannel6 \
+  libkf6configcore6 libkf6notifications6 libkf6statusnotifieritem6 \
+  libkf6widgetsaddons6 libkf6iconthemes6 \
+  qt6-wayland hicolor-icon-theme xdg-utils
+```
