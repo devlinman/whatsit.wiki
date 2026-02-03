@@ -20,6 +20,7 @@
 + For information related to Memory consumption, check [[Memory]].
 + Information about [[Tray Indicator]].
 + Information about [[Logging]].
++ Check [[send-message-protocol]] for information about how send-message is handled.
 
 
 ### Licensing
