@@ -1,14 +1,18 @@
 # This is just an experimental list...
 
-| Arch pkg          | Arch version | Debian pkg             | Debian version (Trixie stable) |
++ checking here: [[https://packages.debian.org/source/trixie/kf6-kiconthemes]]
+
+| Arch pkg         | Arch version | Debian pkg            | Debian version (Trixie stable) |
 |------------------|-------------|------------------------|--------------------------------|
 | **QT**           |             |                        |                                |
+|                  |             |                        |                                |
 | qt6-base         | 6.10.2-1    | qt6-base-dev           | 6.8.2+dfsg-9+deb13u1           |
 | qt6-webengine    | 6.10.2-1    | qt6-webengine-dev      | 6.8.2+dfsg-4                   |
 |                  |             |                        |                                |
 | **KDE Frameworks** |           |                        |                                |
-| kwidgetsaddons   | —           | —                      | —                              |
-| kstatusnotifieritem | —        | —                      | —                              |
-| kiconthemes      | —           | —                      | —                              |
+|                  |             |                         |                               |
+| kwidgetsaddons   | 6.22.0-1    | libkf6widgetsaddons-dev | 6.13.0-1                      |
+| kstatusnotifieritem | 6.22.0-1 | libkf6statusnotifieritem-dev | 6.13.0-1                 |
+| kiconthemes      | 6.22.0-1    | libkf6iconthemes-bin   |  6.13.0-2                      |
 | kconfig          | 6.22.0-1    | kconfig-frontends      | 4.11.0.1+dfsg-6                |
-| knotifications   | —           | —                      | —                              |
+| knotifications   | 6.22.0-1    | libkf6notifications-dev | 6.13.0-1                      |
