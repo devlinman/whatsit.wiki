@@ -85,6 +85,15 @@ target_link_libraries(whatsit PRIVATE
 ```
 
 - You will notice that they match.... more or less. So, rest assured, this app will work on most modern, mainstream linux distributions, given that the above mentioned explicit dependencies are satisfied.
+
+- Took some detective work to uncover that `KF6::IconWidgets` is made available when finding package `KF6IconThemes`.
+
+- Check this [link to KDE source](https://download.kde.org/stable/frameworks/), download the source and see for yourself.
+```
+# I used ripgrep
+$ rg IconWidgets
+```
+
 - For those that wish to use the app on other distributions, this document is hopefully, helpful.
 
 ### PKGBUILD
