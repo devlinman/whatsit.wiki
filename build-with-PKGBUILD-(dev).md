@@ -1,5 +1,7 @@
 # Build From PKGBUILD
 
+### Make sure this PKGBUILD I provided is correct and valid. I may be incorrect.
+
 + This is primarily intended for development purposes. Hence the package name will be sufffixed as `dev-build`
 
 + This PKGBUILD builds from latest commit on github (on master branch).
