@@ -11,7 +11,9 @@
 
 + To build using the PKGBUILD file given below, download it, and run:
 
-`makepkg -si`
+```
+$ makepkg -si
+```
 
 ```
 # Created by devlinman
