@@ -34,7 +34,10 @@ git config --global commit.gpgsign true
 
 `mkdir -p ~/.config/git`
 
-`cat ~/.ssh/github-signing.key.pub > ~/.config/git/allowed_signers`
+``` 
+echo "dev.linman.tech@gmail.com $(cat ~/.ssh/github-signing.key.pub)" \
+> ~/.config/git/allowed_signers
+```
 
 `git config --global gpg.ssh.allowedSignersFile ~/.config/git/allowed_signers`
 
