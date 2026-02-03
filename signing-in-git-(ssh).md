@@ -1,84 +1,168 @@
-# Signing commits with ssh keys
+# Signing commits with SSH keys
+
+This is an educational guide that shows how to sign Git commits using **SSH keys** instead of GPG.
+
+SSH key signing is supported by GitHub Desktop.
+
+---
+
 ## Generate keys
-`ssh-keygen -t ed25519 -f ~/.ssh/github-signing.key -C "dev.linman.tech@gmail.com"`
 
-## Add keys to ssh
+```
+ssh-keygen -t ed25519 -f ~/.ssh/github-signing.key -C "dev.linman.tech@gmail.com"
+```
 
-`eval "$(ssh-agent -s)"`
+---
 
-`ssh-add ~/.ssh/github-signing.key`
+## Add keys to ssh-agent
 
-+ verify whether the keys are added
+Start agent:
 
-`ssh-add -l` (Only SHA256 digest)
+```
+eval "$(ssh-agent -s)"
+```
 
-`ssh-add -L` (Full public keys)
+Add Private key:
 
+```
+ssh-add ~/.ssh/github-signing.key
+```
 
-## configure git to use ssh keys
+Verify:
 
-+ verify email
+```
+ssh-add -l   # Only SHA256 digest
+ssh-add -L   # Full public keys
+```
 
-`git config --get user.email`
+---
 
+## Configure Git to use SSH signing
 
+Verify email:
+
+```
+git config --get user.email
+```
+
+Enable SSH signing:
 
 ```
 git config --global gpg.format ssh
 git config --global user.signingkey ~/.ssh/github-signing.key.pub
 git config --global commit.gpgsign true
 ```
-+ Sign tags automatically (optional).
 
-`git config --global tag.gpgsign true`
+(Optional) Sign tags automatically:
 
-`mkdir -p ~/.config/git`
-
-``` 
-echo "dev.linman.tech@gmail.com $(cat ~/.ssh/github-signing.key.pub)" \
-> ~/.config/git/allowed_signers
+```bash
+git config --global tag.gpgsign true
 ```
 
-`git config --global gpg.ssh.allowedSignersFile ~/.config/git/allowed_signers`
+---
 
+To verify all config keys:
 
-## Make an ssh daemon
-+ Optional:
-`mkdir -p ~/.config/autostart`
-
-`touch ~/.config/autostart/ssh-add.sh` 
-+ put this inside
 ```
-#!/bin/bash
-ssh-add ~/.ssh/github-signing.key
+git config --global --list | grep -E "sign|gpg"
 ```
 
 
-`chmod +x ~/.config/autostart/ssh-add.sh`
+## Configure allowed signers file
 
-+ Enable ssh daemon
+Create config directory:
 
-`systemctl --user enable --now ssh-agent.service`
+```
+mkdir -p ~/.config/git
+```
 
-+ Create Socket
+Write allowed signers file:
 
-Put this in .zshrc or .bashrc
+```
+echo "dev.linman.tech@gmail.com $(cat ~/.ssh/github-signing.key.pub)" > ~/.config/git/allowed_signers
+```
 
-`export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"`
- 
-`vim ~/.config/environment.d/ssh-agent.conf`
+Tell Git to use it:
 
-Put this inside
+```
+git config --global gpg.ssh.allowedSignersFile ~/.config/git/allowed_signers
+```
 
-`SSH_AUTH_SOCK=/run/user/1000/ssh-agent.socket`
+---
 
-+ verify
+## Enable ssh-agent daemon
+
+Enable agent service:
+
+```
+systemctl --user enable --now ssh-agent.service
+```
+
+---
+
+## Set SSH_AUTH_SOCK permanently
+
+Add socket to your shell in `.zshrc` or `.bashrc`:
+
+```
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+```
+
+To make it persistent:
+
+```
+mkdir -p ~/.config/environment.d
+```
+
+```
+echo "SSH_AUTH_SOCK=/run/user/1000/ssh-agent.socket" >  ~/.config/environment.d/ssh-agent.conf
+```
+
+
+Verify:
+
 ```
 echo $SSH_AUTH_SOCK
+```
+
+Should output:
+
+```
 /run/user/1000/ssh-agent.socket
 ```
 
+---
+
+## Autostart Script (Optional)
+
+### script
+
+```
+mkdir -p ~/.local/bin
+vim ~/.local/bin/ssh-add-sign.sh
+```
+
+Put inside:
+
+```
+#!/usr/bin/env bash
+ssh-add ~/.ssh/github-signing.key
+```
+
+Make executable:
+
+```
+chmod +x ~/.local/bin/ssh-add-sign.sh
+```
+
+---
+
++ You may need to create KDE autostart desktop entry to start the script.
+
+---
+
 ## GitHub Desktop configuration
+
 
 + I am one of those people that use GitHub Desktop, mostly for the convenience of a GUI.
 
@@ -86,35 +170,73 @@ echo $SSH_AUTH_SOCK
 
 + Anyway, I do this for making GitHub Desktop detect my keys.
 
-`SSH_AUTH_SOCK=/run/user/1000/ssh-agent.socket`
+Pass this as an environment variable to GitHub Desktop:
+```
+SSH_AUTH_SOCK=/run/user/1000/ssh-agent.socket
+```
+It can be done easier in KDE using application editor, but essentially: 
 
-+ Add that line to the environment variables section in the desktop file (Can be done in KDE by editing Application) 
-+ The desktop file has a line like this:
+Edit the desktop entry:
 
-`Exec=env SSH_AUTH_SOCK=/run/user/1000/ssh-agent.socket /usr/bin/github-desktop %U`
+```
+Exec=env SSH_AUTH_SOCK=/run/user/1000/ssh-agent.socket /usr/bin/github-desktop %U
+```
 
-`update-desktop-database ~/.local/share/applications`
+Update desktop database:
 
-`pkill github-desktop`
+```
+update-desktop-database ~/.local/share/applications
+```
 
-+ verify
+Restart GitHub Desktop:
 
-`ls -l $XDG_RUNTIME_DIR/ssh-agent.socket`
+```
+pkill github-desktop
+```
+
+Verify socket exists:
+
+```
+ls -l $XDG_RUNTIME_DIR/ssh-agent.socket
+```
+
+---
+
+## Add signing key to GitHub
+
+Copy public key:
+
+```
+cat ~/.ssh/github-signing.key.pub
+```
+
+Then:
+
+GitHub → Settings → SSH and GPG Keys → New SSH Key (**Signing Key**)
+
+---
+
+## Signing commits
+
+Create signed commit:
+
+```
+git commit -S -m "test signed commit"
+```
+
+Verify:
+
+```
+git log --show-signature
+```
+
+Should show:
+
+```
+Good "git" signature...
+```
+
+---
 
 
-## Add keys to GitHub account
-+ Copy the public key:
 
-`cat ~/.ssh/github-signing.key.pub`
-
-+ GitHub → Settings → SSH and GPG Keys → New SSH Key (Signing Key)
-
-## Signing
-
-`git commit -S -m "test signed commit"`
-
-+ verify 
-
-`git log --show-signature`
-
-Should show: Good Git Signature....
