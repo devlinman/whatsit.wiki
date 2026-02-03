@@ -12,7 +12,7 @@
 + Check [[PKGBUILD (dev)]] for information on building using PKGBUILD and makepkg, on Arch.
 + + This is different from AUR PKGBUILD. This is meant for development purposes.
 
-+ Check [[git builds]] for information on building using `git clone` and CMake.
++ Check [[build-from-source]] for information on building using `git clone` and CMake.
 + + This is useful for building for other distributions.
 
 
