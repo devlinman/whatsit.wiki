@@ -13,6 +13,11 @@
 |                  |             |                         |                               |
 | kwidgetsaddons   | 6.22.0-1    | libkf6widgetsaddons-dev | 6.13.0-1                      |
 | kstatusnotifieritem | 6.22.0-1 | libkf6statusnotifieritem-dev | 6.13.0-1                 |
-| kiconthemes      | 6.22.0-1    | libkf6iconthemes-bin   |  6.13.0-2                      |
-| kconfig          | 6.22.0-1    | kconfig-frontends      | 4.11.0.1+dfsg-6                |
+| kiconthemes      | 6.22.0-1    | libkf6iconthemes-bin   | 6.13.0-2                       |
+| kconfig          | 6.22.0-1    | libkf6config-dev       | 6.13.0-2                       |
 | knotifications   | 6.22.0-1    | libkf6notifications-dev | 6.13.0-1                      |
+
+
+libkf6config-dev-bin (6.13.0-2) 
+libkf6config-dev (6.13.0-2) 
+libkf6config-bin (6.13.0-2) 
