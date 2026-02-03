@@ -24,12 +24,16 @@ license=('MIT')
 depends=(
   'qt6-base'
   'qt6-webengine'
-  'extra-cmake-modules'
   'kwidgetsaddons'
   'kstatusnotifieritem'
   'kiconthemes'
 )
-makedepends=('cmake' 'vulkan-headers' 'git')
+makedepends=(
+  'cmake'
+  'git'
+  'extra-cmake-modules'
+  'ninja'
+)
 source=("git+https://github.com/devlinman/whatsit.git")
 sha256sums=('SKIP')
 
@@ -38,21 +42,22 @@ pkgver() {
   git describe --tags --long --dirty | sed 's/^v//;s/-/./g'
 }
 
-build() {
-  cmake -S "$srcdir/$pkgname" \
-        -B "$srcdir/build" \
-        -DCMAKE_BUILD_TYPE=Release \
-        -DCMAKE_INSTALL_PREFIX=/usr
 
-  cmake --build "$srcdir/build"
+build() {
+  cd "$srcdir/$pkgname"
+
+  cmake -B build -S . \
+    -GNinja \
+    -DCMAKE_BUILD_TYPE=Release
+
+  cmake --build build
 }
 
-package() {
-  DESTDIR="$pkgdir" cmake --install "$srcdir/build"
 
-  # Install licenses if needed. Not needed for dev builds...
-  # install -d "$pkgdir/usr/share/licenses/$pkgname"
-  # cp -r LICENSES/* "$pkgdir/usr/share/licenses/$pkgname/"
+package() {
+  cd "$srcdir/$pkgname"
+
+  DESTDIR="$pkgdir" cmake --install build
 
 }
 
