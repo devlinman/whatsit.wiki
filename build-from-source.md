@@ -29,7 +29,7 @@
 ```
 $ pacman -S <DEPENDENCY_PACKAGE_NAMES>
 ```
-+ Check [[dependencies]] page for more information.
++ Check [[dependencies on Arch]] page for more information.
 
 ## Build
 ### Using CMake & Make (Old way)
