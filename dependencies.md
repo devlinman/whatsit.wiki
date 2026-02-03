@@ -80,16 +80,21 @@ target_link_libraries(whatsit PRIVATE
     KF6::StatusNotifierItem
     KF6::WidgetsAddons
     KF6::IconThemes
-//    KF6::IconWidgets (will be removed soon)
+    KF6::IconWidgets
 )
 ```
 
-- You will notice that they match. So, rest assured, this app will work on most modern, mainstream linux distributions, given that the above mentioned explicit dependencies are satisfied.
+- You will notice that they match.... more or less. So, rest assured, this app will work on most modern, mainstream linux distributions, given that the above mentioned explicit dependencies are satisfied.
 - For those that wish to use the app on other distributions, this document is hopefully, helpful.
 
 ### PKGBUILD
 - Previous PKGBUILDs were missing some dependencies. 
-- It will be updated soon.
+- It is updated from `v5.0.1`.
 
+## One-liner
 
-# If there were any lingering doubts about dependency management, they should be cleared now...
+```
+pacman -S qt6-base qt6-webengine kwidgetsaddons kstatusnotifieritem kiconthemes kconfig knotifications
+```
+
+## If there were any lingering doubts about dependency management, they should be cleared now...
