@@ -9,7 +9,7 @@
 
 
 ## Build & Install
-+ Check [[PKGBUILD (dev)]] for information on building using PKGBUILD and makepkg, on Arch.
++ Check [[build with PKGBUILD (dev)]] for information on building using PKGBUILD and makepkg, on Arch.
 + + This is different from AUR PKGBUILD. This is meant for development purposes.
 
 + Check [[build-from-source]] for information on building using `git clone` and CMake.
