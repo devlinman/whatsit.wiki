@@ -1,6 +1,6 @@
 # This is just an experimental list...
 
-+ checking here: [[https://packages.debian.org/source/trixie/kf6-kiconthemes]]
++ checking here: [[https://packages.debian.org/source/trixie/]]
 
 | Arch pkg         | Arch version | Debian pkg            | Debian version (Trixie stable) |
 |------------------|-------------|------------------------|--------------------------------|
@@ -18,6 +18,16 @@
 | knotifications   | 6.22.0-1    | libkf6notifications-dev | 6.13.0-1                      |
 
 
-libkf6config-dev-bin (6.13.0-2) 
-libkf6config-dev (6.13.0-2) 
-libkf6config-bin (6.13.0-2) 
+# Build dependencies
+```
+sudo apt install \
+  build-essential cmake git \
+  qt6-base-dev qt6-webengine-dev \
+  extra-cmake-modules \
+  libkf6config-dev \
+  libkf6notifications-dev \
+  libkf6statusnotifieritem-dev \
+  libkf6widgetsaddons-dev \
+  libkf6iconthemes-dev
+```
+
