@@ -9,6 +9,7 @@
 + binary at `/usr/bin/whatsit`
 + main config file at `~/.config/whatsit/whatsit.ini`
 + customization config file at `~/.config/whatsit/custom.ini`
++ KfileDialog Settings at `~/.local/state/whatsitstaterc`
 
 ## App Folders
 + cache at `~/.cache/whatsit/whatsit`
